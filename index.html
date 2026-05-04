@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Hawo Sheeko</title>
+    <style>
+        :root{--primary:#38bdf8;--bg:#0f172a;--card:#1e293b}
+        body{background:var(--bg);color:#fff;font-family:sans-serif;margin:0;scroll-behavior:smooth}
+        header{background:var(--card);padding:15px;position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--primary)}
+        nav a{color:#fff;text-decoration:none;margin-left:15px;font-size:14px}
+        .container{padding:20px;max-width:900px;margin:auto}
+        .admin-section, .about-section{background:var(--card);padding:20px;border-radius:10px;margin-bottom:20px}
+        input,textarea,select{width:100%;padding:10px;margin:8px 0;background:#0f172a;color:#fff;border:1px solid #334155;border-radius:5px}
+        .btn{background:var(--primary);color:#000;padding:12px;border:none;width:100%;cursor:pointer;font-weight:bold;border-radius:5px}
+        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+        .card{background:var(--card);border-radius:10px;padding:15px;border-left:4px solid var(--primary)}
+        .card img{width:100%;height:150px;object-fit:cover;border-radius:5px}
+        footer{background:#020617;padding:30px;text-align:center;margin-top:40px}
+        .wa{background:#25d366;color:#fff;padding:8px 15px;text-decoration:none;border-radius:5px;display:inline-block;margin-top:10px}
+    </style>
+</head>
+<body>
+
+<header>
+    <h2 style="margin:0">HAWO<span>SHEEKO</span></h2>
+    <nav><a href="#home">Home</a><a href="#about">About</a><a href="#post">Post</a></nav>
+</header>
+
+<div class="container">
+    <section id="about" class="about-section">
+        <h3>Ku Saabsan Hawo Sheeko</h3>
+        <p>Ku soo dhowaada madal loogu talagalay Sheekooyin, Xikmado iyo Gabayo.</p>
+    </section>
+
+    <section id="post" class="admin-section">
+        <h3>Soo Geli Post Cusub</h3>
+        <input id="t" placeholder="Cinwaanka">
+        <input id="i" placeholder="Link-ga Sawirka">
+        <select id="cat">
+            <option>Sheeko Jaceyl</option>
+            <option>Xikmado</option>
+            <option>Gabayo</option>
+            <option>Oraahyo</option>
+        </select>
+        <textarea id="b" rows="3" placeholder="Qoraalkaaga halkan ku qor..."></textarea>
+        <button class="btn" onclick="add()">Baahi Now</button>
+    </section>
+
+    <div id="home" class="grid">
+        <div style="grid-column:1/-1; background:#1e293b; padding:10px; text-align:center; border:1px dashed var(--primary)">
+            Google AdSense Area
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div id="contact">
+        <p>📞 +252907219289 | 📧 Clwalicllaahi670@gmail.com</p>
+        <a href="https://wa.me/252907219289" class="wa">WhatsApp Me</a>
+    </div>
+    <p style="font-size:12px; color:#666; margin-top:20px">&copy; 2026 Hawo Sheeko</p>
+</footer>
+
+<script>
+    function add(){
+        const t=document.getElementById('t').value, i=document.getElementById('i').value||'https://via.placeholder.com/300', c=document.getElementById('cat').value, b=document.getElementById('b').value;
+        if(!t||!b)return alert("Fadlan buuxi meelaha banaan!");
+        const now = new Date().toLocaleTimeString();
+        const h=`<div class="card"><img src="${i}"><h4>${t}</h4><small style="color:var(--primary)">${c} | ${now}</small><p>${b}</p></div>`;
+        document.getElementById('home').insertAdjacentHTML('afterbegin', h);
+        document.getElementById('t').value=''; document.getElementById('b').value='';
+    }
+</script>
+
+</body>
+</html>
